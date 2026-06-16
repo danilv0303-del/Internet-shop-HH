@@ -1,0 +1,346 @@
+/* ===== ОБЛАСТИ ===== */
+.wheel-areas {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    width: 100%;
+    padding: 30px 0;
+    align-items: center;
+}
+
+.wheel-area {
+    position: relative;
+    background: #f5f5f5;
+    border: 2px solid #e0e0e0;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+
+    /* В свёрнутом состоянии показываем одну карточку */
+    width: 200px;
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.wheel-area:hover {
+    border-color: #111;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.wheel-area.expanded {
+    width: 100%;
+    max-width: 750px;
+    height: 460px;
+    cursor: default;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border-color: #111;
+    padding: 20px;
+}
+
+/* ===== ПРЕВЬЮ-КАРТОЧКА В СВЁРНУТОМ СОСТОЯНИИ ===== */
+.wheel-area__preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.3s;
+}
+
+.wheel-area.expanded .wheel-area__preview {
+    display: none;
+}
+
+.wheel-area__preview-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.wheel-area__preview-info {
+    padding: 10px;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.wheel-area__preview-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.wheel-area__preview-price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.wheel-area__preview-hint {
+    font-size: 0.7rem;
+    color: #999;
+    margin-top: 4px;
+}
+
+/* ===== КАРУСЕЛЬ (внутри развёрнутой области) ===== */
+.wheel-container {
+    display: none;
+    width: 100%;
+    flex: 1;
+}
+
+.wheel-area.expanded .wheel-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInUp 0.4s;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== КАРУСЕЛЬ ===== */
+.carousel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 700px;
+    position: relative;
+}
+
+.carousel__viewport {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 12px;
+}
+
+.carousel__track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.3s ease;
+    will-change: transform;
+    align-items: center;
+}
+
+/* ===== КАРТОЧКА В КАРУСЕЛИ ===== */
+.carousel__card {
+    min-width: 200px;
+    max-width: 200px;
+    width: 200px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform, opacity;
+}
+
+.carousel__card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.carousel__card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    pointer-events: none;
+}
+.carousel__card[data-original-index="5"] .carousel__card-img {
+    transform: scale(0.3); /* 0.7 = 70% от обычного размера, меняй число */
+}
+
+
+.carousel__card-info {
+    padding: 12px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.carousel__card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.carousel__card-price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111;
+}
+
+/* ===== КНОПКИ ===== */
+.carousel__btn {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    z-index: 2;
+    transition: background 0.2s, opacity 0.3s;
+    flex-shrink: 0;
+}
+
+.carousel__btn:hover {
+    background: #f0f0f0;
+}
+
+/* ===== ТОЧКИ ===== */
+.carousel__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.carousel__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+    transition: background 0.2s, width 0.2s;
+}
+
+.carousel__dot--active {
+    background: #111;
+    width: 20px;
+    border-radius: 10px;
+}
+
+/* ===== ПОПАП (без изменений) ===== */
+.product-popup {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.product-popup--visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.product-popup__overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.product-popup__card {
+    position: relative;
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    animation: popIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.product-popup__close {
+    position: absolute;
+    top: 10px; right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #999;
+    cursor: pointer;
+}
+
+.product-popup__image {
+    width: 200px;
+    height: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.product-popup__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-popup__info {
+    text-align: center;
+}
+
+.product-popup__title {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.product-popup__price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.product-popup__desc {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.product-popup__actions {
+    display: flex;
+    gap: 10px;
+}
+
+.product-popup__btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.product-popup__btn--cart {
+    background: #111;
+    color: #fff;
+}
+
+.product-popup__btn--fav {
+    background: #f5f5f5;
+    border: 1px solid #e0e0e0;
+}

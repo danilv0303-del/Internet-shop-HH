@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная — Магазин</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/header.css">
+    <link rel="stylesheet" href="../styles/footer.css">
+    <link rel="stylesheet" href="../src/modules/wheel/wheel.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header__left">
+            <button class="header__search-btn" id="search-toggle" aria-label="Поиск">🔍</button>
+            <div class="header__search-form" id="search-form" style="display: none;">
+                <input type="text" id="search-input" placeholder="Поиск товаров...">
+                <button id="search-submit">Найти</button>
+            </div>
+        </div>
+        <div class="header__right">
+            <a href="cart.html" class="header__icon" title="Корзина">
+                🛒 <span id="cart-count">0</span>
+            </a>
+            <a href="login.html" class="header__icon" title="Аккаунт">
+                👤 <span id="account-label">Войти</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="wheel-areas">
+        <div class="wheel-area" data-category="clothing" id="area-clothing">
+            <div class="wheel-area__title">Одежда</div>
+            <div class="wheel-container" id="wheel-clothing"></div>
+        </div>
+        <div class="wheel-area" data-category="shoes" id="area-shoes">
+            <div class="wheel-area__title">Обувь</div>
+            <div class="wheel-container" id="wheel-shoes"></div>
+        </div>
+        <div class="wheel-area" data-category="accessories" id="area-accessories">
+            <div class="wheel-area__title">Аксессуары</div>
+            <div class="wheel-container" id="wheel-accessories"></div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Магазин. Все права защищены.</p>
+    </footer>
+
+    <script type="module">
+        import { initWheelAreas } from '../src/modules/wheel/wheel.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initWheelAreas();
+
+            // Поиск (просто скрыть/показать)
+            const searchToggle = document.getElementById('search-toggle');
+            const searchForm = document.getElementById('search-form');
+            if (searchToggle && searchForm) {
+                searchToggle.addEventListener('click', () => {
+                    searchForm.style.display = searchForm.style.display === 'none' ? 'flex' : 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
